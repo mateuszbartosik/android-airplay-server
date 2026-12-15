@@ -109,8 +109,7 @@ fun TvosHomeScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.Center)
-                .offset(y = (-22).dp)
-                .oledDrift(),
+                .offset(y = (-22).dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             BeaconGlyph(status)

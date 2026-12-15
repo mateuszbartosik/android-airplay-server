@@ -248,9 +248,8 @@ fun TvosClock(modifier: Modifier = Modifier) {
 }
 
 /**
- * Slowly drifting colour fields on near-black, in the spirit of tvOS ambient backgrounds.
+ * Very slowly drifting colour fields on near-black, in the spirit of tvOS ambient backgrounds.
  * Animated values are only read inside the draw phase, so this never recomposes.
- * The constant motion also keeps the OLED panel from holding a static image.
  */
 @Composable
 fun TvosAmbientBackground(
@@ -262,7 +261,7 @@ fun TvosAmbientBackground(
     val phase by transition.animateFloat(
         initialValue = 0f,
         targetValue = (2 * PI).toFloat(),
-        animationSpec = infiniteRepeatable(tween(durationMillis = 48_000, easing = LinearEasing), RepeatMode.Restart),
+        animationSpec = infiniteRepeatable(tween(durationMillis = 120_000, easing = LinearEasing), RepeatMode.Restart),
         label = "ambientPhase"
     )
     Canvas(modifier = modifier.fillMaxSize()) {
@@ -272,9 +271,9 @@ fun TvosAmbientBackground(
         val r = max(w, h) * 0.62f
         val p = phase
         val blobs = listOf(
-            Offset(w * (0.22f + 0.10f * cos(p)), h * (0.30f + 0.12f * sin(p * 2))),
-            Offset(w * (0.80f + 0.08f * sin(p)), h * (0.24f + 0.10f * cos(p))),
-            Offset(w * (0.58f + 0.14f * cos(p + 2.1f)), h * (0.92f + 0.06f * sin(p + 1.3f))),
+            Offset(w * (0.22f + 0.05f * cos(p)), h * (0.30f + 0.06f * sin(p))),
+            Offset(w * (0.80f + 0.04f * sin(p)), h * (0.24f + 0.05f * cos(p))),
+            Offset(w * (0.58f + 0.07f * cos(p + 2.1f)), h * (0.92f + 0.03f * sin(p + 1.3f))),
         )
         blobs.forEachIndexed { i, c ->
             val color = palette[i % palette.size]
@@ -307,23 +306,3 @@ val StoppedAmbientPalette = listOf(
     Color(0xFF26303A).copy(alpha = 0.45f),
     Color(0xFF35303F).copy(alpha = 0.40f),
 )
-
-/**
- * A few dp of slow sideways and vertical drift for content that would otherwise sit still
- * on an OLED panel for hours. Imperceptible while reading.
- */
-@Composable
-fun Modifier.oledDrift(): Modifier {
-    val transition = rememberInfiniteTransition(label = "drift")
-    val t by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2 * PI).toFloat(),
-        animationSpec = infiniteRepeatable(tween(durationMillis = 180_000, easing = LinearEasing), RepeatMode.Restart),
-        label = "driftPhase"
-    )
-    val amp = with(LocalDensity.current) { 6.dp.toPx() }
-    return this.graphicsLayer {
-        translationX = amp * cos(t)
-        translationY = amp * 0.6f * sin(t * 2)
-    }
-}

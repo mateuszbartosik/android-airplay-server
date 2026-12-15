@@ -106,8 +106,7 @@ fun TvosNowPlayingScreen(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 72.dp, end = 72.dp, top = 56.dp, bottom = 48.dp)
-                .oledDrift(),
+                .padding(start = 72.dp, end = 72.dp, top = 56.dp, bottom = 48.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(56.dp)
         ) {

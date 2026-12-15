@@ -14,7 +14,7 @@ What is different on TV:
 - AirPlay PIN shown in a large dialog readable from the sofa.
 - Settings and diagnostics in a two-pane layout; text settings are edited in a dialog so the
   keyboard does not pop up while scrolling.
-- Slowly drifting background and content to protect OLED panels.
+- Slowly drifting ambient background.
 - The receiver uses the TV's own device name on first launch.
 - Polish translation of the whole app.
 
