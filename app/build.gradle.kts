@@ -34,8 +34,8 @@ android {
         applicationId = "com.mateuszbartosik.airplaytv"
         minSdk = 23
         targetSdk = 37
-        versionCode = 38
-        versionName = "0.0.36-tv3"
+        versionCode = 39
+        versionName = "0.0.36-tv4"
 
         externalNativeBuild {
             cmake {

@@ -114,4 +114,6 @@ object Prefs {
     val ADVERTISE_AUDIO = bool("advertise_audio", true, restart = true)
     val LAUNCH_ON_CONNECT = bool("launch_on_connect", true)
     val USB_ONLY = bool("usb_only", false, restart = true)
+    // TV "Now Playing": show the artwork as a spinning record
+    val NOW_PLAYING_VINYL = bool("now_playing_vinyl", false)
 }

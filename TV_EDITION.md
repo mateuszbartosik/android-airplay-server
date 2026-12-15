@@ -10,7 +10,7 @@ What is different on TV:
   connect from an iPhone (Control Center > Screen Mirroring > pick the TV).
 - Mirroring goes straight to full screen; a small capsule shows the source and resolution
   for a few seconds and comes back when any remote key is pressed.
-- Music gets a "Now Playing" screen with blurred artwork, progress and transport controls.
+- Music gets a "Now Playing" screen with blurred artwork, progress and transport controls; the artwork can switch to a spinning vinyl record.
 - AirPlay PIN shown in a large dialog readable from the sofa.
 - Settings and diagnostics in a two-pane layout; text settings are edited in a dialog so the
   keyboard does not pop up while scrolling.

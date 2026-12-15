@@ -2,6 +2,7 @@ package io.github.jqssun.airplay.ui.tvos
 
 import android.text.format.DateFormat
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -142,23 +144,27 @@ fun TvosSurface(
     content: @Composable (focused: Boolean) -> Unit,
 ) {
     val (source, focused) = rememberTvosFocus()
-    val scale by animateFloatAsState(
-        targetValue = if (focused) focusedScale else 1f,
-        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
-        label = "tvosScale"
+    // one progress value drives fill, text colour and lift together, so focus in and out
+    // look like the same move played forwards and backwards
+    val progress by animateFloatAsState(
+        targetValue = if (focused) 1f else 0f,
+        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+        label = "tvosFocus"
     )
-    val elevation by animateDpAsState(if (focused) 22.dp else 0.dp, label = "tvosElevation")
-    val contentColor by animateColorAsState(
-        if (focused) TvosColors.OnFocused else TvosColors.TextPrimary, label = "tvosContent"
-    )
+    val contentColor = lerp(TvosColors.TextPrimary, TvosColors.OnFocused, progress)
+    // the shadow only makes sense under the opaque white fill; dropping it at once avoids
+    // a dark smudge showing through the translucent glass while focus leaves
+    val elevation = if (focused) 22.dp * progress else 0.dp
     Box(
         modifier = modifier
             .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
+                val s = 1f + (focusedScale - 1f) * progress
+                scaleX = s
+                scaleY = s
             }
             .shadow(elevation, shape, clip = false, ambientColor = Color.Black, spotColor = Color.Black)
-            .then(if (focused) Modifier.clip(shape).background(TvosColors.Focused, shape) else Modifier.glass(shape))
+            .glass(shape)
+            .background(TvosColors.Focused.copy(alpha = progress.coerceIn(0f, 1f)), shape)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .clickable(interactionSource = source, indication = null, role = role, onClick = onClick),
         contentAlignment = Alignment.Center

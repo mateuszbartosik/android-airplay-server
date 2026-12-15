@@ -190,6 +190,8 @@
     <string name="tvos_step_choose">Stuknij „%1$s”</string>
     <string name="tvos_now_playing">Teraz odtwarzane</string>
     <string name="tvos_cd_previous">Poprzedni</string>
+    <string name="tvos_cd_show_vinyl">Pokaż jako winyl</string>
+    <string name="tvos_cd_show_cover">Pokaż okładkę</string>
     <string name="tvos_cd_next">Następny</string>
     <string name="tvos_pin_title">Wpisz ten kod na swoim urządzeniu</string>
     <string name="tvos_pin_subtitle">AirPlay potrzebuje go, aby potwierdzić połączenie</string>

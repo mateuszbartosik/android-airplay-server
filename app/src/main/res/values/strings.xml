@@ -231,6 +231,8 @@
     <string name="tvos_step_choose">Pick “%1$s”</string>
     <string name="tvos_now_playing">Now Playing</string>
     <string name="tvos_cd_previous">Previous</string>
+    <string name="tvos_cd_show_vinyl">Show as vinyl</string>
+    <string name="tvos_cd_show_cover">Show cover</string>
     <string name="tvos_cd_next">Next</string>
     <string name="tvos_pin_title">Enter this code on your device</string>
     <string name="tvos_pin_subtitle">AirPlay needs it to confirm the connection</string>

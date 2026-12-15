@@ -255,6 +255,7 @@ private fun TvosNowPlayingRoute(viewModel: MainViewModel, onBack: () -> Unit) {
         }
     }
     val cover = remember(track.coverArt) { track.coverArt?.asImageBitmap() }
+    val vinyl by viewModel.pref(Prefs.NOW_PLAYING_VINYL).collectAsState()
     TvosNowPlayingScreen(
         state = TvosNowPlayingState(
             title = track.title,
@@ -264,6 +265,7 @@ private fun TvosNowPlayingRoute(viewModel: MainViewModel, onBack: () -> Unit) {
             positionMs = position,
             durationMs = duration,
             playing = playing,
+            vinyl = vinyl,
         ),
         onPrevious = { viewModel.dacpPlayer?.seekToPrevious() },
         onPlayPause = {
@@ -274,6 +276,7 @@ private fun TvosNowPlayingRoute(viewModel: MainViewModel, onBack: () -> Unit) {
             }
         },
         onNext = { viewModel.dacpPlayer?.seekToNext() },
+        onToggleVinyl = { viewModel.set(Prefs.NOW_PLAYING_VINYL, !vinyl) },
     )
 }
 
