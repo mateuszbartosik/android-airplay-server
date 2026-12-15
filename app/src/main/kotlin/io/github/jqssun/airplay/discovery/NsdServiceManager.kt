@@ -5,10 +5,15 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.net.wifi.WifiManager
 import android.util.Log
+import java.text.Normalizer
 
 data class MdnsService(val name: String, val type: String, val port: Int, val txt: Map<String, String>)
 
-class NsdServiceManager(private val ctx: Context) {
+class NsdServiceManager(
+    private val ctx: Context,
+    // surfaces registration results in the in-app log, not only logcat
+    private val onLog: (String) -> Unit = {},
+) {
 
     private val nsdManager = ctx.getSystemService(Context.NSD_SERVICE) as NsdManager
     private var multicastLock: WifiManager.MulticastLock? = null
@@ -24,7 +29,7 @@ class NsdServiceManager(private val ctx: Context) {
 
     fun register(services: List<MdnsService>) = services.forEach(::_register)
 
-    private fun _register(s: MdnsService) {
+    private fun _register(s: MdnsService, retried: Boolean = false) {
         val info = NsdServiceInfo().apply {
             serviceName = s.name
             serviceType = s.type
@@ -34,9 +39,17 @@ class NsdServiceManager(private val ctx: Context) {
         val listener = object : NsdManager.RegistrationListener {
             override fun onServiceRegistered(info: NsdServiceInfo) {
                 Log.i(TAG, "${s.type} registered: ${info.serviceName}")
+                onLog("mDNS ${s.type} registered as \"${info.serviceName}\"")
             }
             override fun onRegistrationFailed(info: NsdServiceInfo, code: Int) {
                 Log.e(TAG, "${s.type} registration failed: $code")
+                onLog("mDNS ${s.type} registration failed (code $code) for \"${s.name}\"")
+                // some mDNS stacks reject non-ASCII names; try once more with accents stripped
+                val ascii = _asciiName(s.name)
+                if (!retried && ascii != s.name) {
+                    onLog("mDNS ${s.type} retrying as \"$ascii\"")
+                    _register(s.copy(name = ascii), retried = true)
+                }
             }
             override fun onServiceUnregistered(info: NsdServiceInfo) {
                 Log.i(TAG, "${s.type} unregistered")
@@ -46,17 +59,23 @@ class NsdServiceManager(private val ctx: Context) {
             }
         }
         nsdManager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener)
-        registrations += listener
+        synchronized(registrations) { registrations += listener }
     }
 
     fun release() {
-        registrations.forEach {
+        val current = synchronized(registrations) { registrations.toList().also { registrations.clear() } }
+        current.forEach {
             try { nsdManager.unregisterService(it) } catch (_: Exception) {}
         }
-        registrations.clear()
         multicastLock?.release()
         multicastLock = null
     }
+
+    private fun _asciiName(name: String): String =
+        Normalizer.normalize(name.replace('ł', 'l').replace('Ł', 'L'), Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+            .replace(Regex("[^\\x20-\\x7E]"), "")
+            .ifBlank { "AirPlay" }
 
     companion object {
         private const val TAG = "NsdServiceManager"
