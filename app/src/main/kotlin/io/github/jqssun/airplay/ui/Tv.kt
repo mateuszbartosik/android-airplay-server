@@ -13,6 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -40,8 +42,20 @@ fun isTv(): Boolean {
 
 fun Modifier.dpadFocus(shape: Shape = RoundedCornerShape(12.dp)): Modifier = composed {
     var focused by remember { mutableStateOf(false) }
+    val tv = isTv()
     onFocusChanged { focused = it.isFocused }
-        .border(2.dp, if (focused) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
+        // on TV the focused row also lights up a little, like a tvOS list highlight
+        .thenIf(tv && focused) {
+            drawWithContent {
+                drawContent()
+                drawOutline(shape.createOutline(size, layoutDirection, this), Color.White.copy(alpha = 0.10f))
+            }
+        }
+        .border(
+            if (tv) 2.5.dp else 2.dp,
+            if (focused) MaterialTheme.colorScheme.primary else Color.Transparent,
+            shape
+        )
 }
 
 fun Modifier.dpadAdjust(onLeft: () -> Unit, onRight: () -> Unit): Modifier = composed {

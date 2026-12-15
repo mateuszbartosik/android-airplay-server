@@ -1,0 +1,94 @@
+name: TV APK
+
+# Builds the tvOS-style TV edition and publishes it as the latest release, so the APK
+# is always at .../releases/latest/download/airplay-tv.apk
+
+on:
+  push:
+    branches:
+      - "tvos"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tv-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Use JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: "zulu"
+          java-version: "21"
+          cache: "gradle"
+
+      # Signing key: repository secrets win (TV_SIGNING_KEY = base64 .jks, TV_SIGNING_PASSWORD).
+      # Without them, a key is generated once and kept in the Actions cache, so builds keep
+      # installing over each other while the cache lives.
+      - name: Restore signing key
+        id: keycache
+        uses: actions/cache@v4
+        with:
+          path: ~/.tv-signing
+          key: tv-signing-v1
+
+      - name: Prepare signing key
+        env:
+          KEY_B64: ${{ secrets.TV_SIGNING_KEY }}
+          KEY_PASS: ${{ secrets.TV_SIGNING_PASSWORD }}
+        run: |
+          mkdir -p ~/.tv-signing
+          if [ -n "$KEY_B64" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEY_B64" | base64 -d > ~/.tv-signing/key.jks
+            printf '%s' "$KEY_PASS" > ~/.tv-signing/pass
+          elif [ ! -f ~/.tv-signing/key.jks ]; then
+            openssl rand -hex 24 > ~/.tv-signing/pass
+            keytool -genkeypair -keystore ~/.tv-signing/key.jks -storetype PKCS12 -alias tv \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$(cat ~/.tv-signing/pass)" -keypass "$(cat ~/.tv-signing/pass)" \
+              -dname "CN=AirPlay TV"
+          fi
+          PASS="$(cat ~/.tv-signing/pass)"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=tv\nkeyPassword=%s\n' "$HOME/.tv-signing/key.jks" "$PASS" "$PASS" > local.properties
+
+      - name: Build
+        id: build
+        run: |
+          chmod +x ./gradlew
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+
+      - name: Publish build log
+        if: always()
+        run: |
+          mkdir -p /tmp/ci
+          grep -nE "^e: |^w: .*(TvosRoot|tvos/)|error:|What went wrong|BUILD (SUCCESSFUL|FAILED)" -A4 build.log | head -600 > /tmp/ci/errors.txt || true
+          tail -400 build.log > /tmp/ci/tail.txt || true
+          echo "${{ github.sha }} ${{ steps.build.outcome }} run=${{ github.run_number }}" > /tmp/ci/status.txt
+          cd /tmp/ci
+          git init -q -b ci-logs
+          git add .
+          git -c user.name="tv-ci" -c user.email="tv-ci@users.noreply.github.com" commit -qm "build ${{ github.run_number }}: ${{ steps.build.outcome }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-logs
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk airplay-tv.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: tv-${{ github.run_number }}
+          name: AirPlay TV ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: airplay-tv.apk

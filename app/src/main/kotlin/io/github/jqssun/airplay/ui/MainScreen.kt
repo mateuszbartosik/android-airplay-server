@@ -507,6 +507,17 @@ fun MainScreen(
         if (pin != null) fullscreen = false
     }
 
+    if (isTv()) {
+        TvosRoot(
+            viewModel = viewModel,
+            video = video,
+            fullscreen = fullscreen,
+            onFullscreenChange = { fullscreen = it },
+            onLocalNetwork = onLocalNetwork
+        )
+        return
+    }
+
     if (fullscreen) {
         BackHandler { fullscreen = false }
         FullscreenVideo(
@@ -1066,7 +1077,7 @@ private const val CLIENT_VOLUME_STEP = 1f / 16
 private const val VIDEO_OVERLAY_HIDE_MS = 4000L
 
 @Composable
-private fun DebugOverlay(info: DebugInfo, modifier: Modifier = Modifier) {
+internal fun DebugOverlay(info: DebugInfo, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -16,6 +17,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
@@ -569,6 +572,10 @@ private fun SettingTextField(
     description: String? = null,
     range: IntRange? = null
 ) {
+    if (isTv()) {
+        TvSettingTextField(label, value, onCommit, description, range)
+        return
+    }
     var text by remember(value) { mutableStateOf(value) }
     val valid = range == null || text.toIntOrNull()?.let { it in range } == true
     fun save() {
@@ -591,6 +598,69 @@ private fun SettingTextField(
             .padding(horizontal = 16.dp)
             .padding(bottom = 8.dp)
             .onFocusChanged { if (!it.isFocused) save() }
+    )
+}
+
+// On TV a focused text field pops the keyboard immediately, so show a row and edit in a dialog
+@Composable
+private fun TvSettingTextField(
+    label: String,
+    value: String,
+    onCommit: (String) -> Unit,
+    description: String?,
+    range: IntRange?
+) {
+    var editing by remember { mutableStateOf(false) }
+    ListItem(
+        modifier = Modifier
+            .dpadFocus(RectangleShape)
+            .clickable { editing = true },
+        headlineContent = { Text(label) },
+        supportingContent = description?.let { { Text(it) } },
+        trailingContent = {
+            Text(value, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    )
+    if (!editing) return
+    var text by remember(value) { mutableStateOf(value) }
+    val valid = range == null || text.toIntOrNull()?.let { it in range } == true
+    val fieldFocus = remember { FocusRequester() }
+    val commit = {
+        if (valid) {
+            if (text != value) onCommit(text)
+            editing = false
+        }
+    }
+    AlertDialog(
+        onDismissRequest = { editing = false },
+        title = { Text(label) },
+        text = {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = if (range == null) it else it.filter { c -> c.isDigit() }.take(6) },
+                singleLine = true,
+                isError = !valid,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (range == null) KeyboardType.Text else KeyboardType.Number,
+                    imeAction = ImeAction.Done
+                ),
+                keyboardActions = KeyboardActions(onDone = { commit() }),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(fieldFocus)
+            )
+            LaunchedEffect(Unit) { fieldFocus.requestFocusUntilLanded(attempts = 20) }
+        },
+        confirmButton = {
+            TextButton(onClick = { commit() }, enabled = valid, modifier = Modifier.dpadFocus()) {
+                Text(stringResource(R.string.btn_ok))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { editing = false }, modifier = Modifier.dpadFocus()) {
+                Text(stringResource(R.string.tvos_btn_cancel))
+            }
+        }
     )
 }
 

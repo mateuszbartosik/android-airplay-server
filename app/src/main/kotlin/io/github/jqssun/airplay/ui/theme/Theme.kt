@@ -8,6 +8,9 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import io.github.jqssun.airplay.ui.isTvDevice
+import io.github.jqssun.airplay.ui.tvos.TvosMaterialTheme
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
@@ -15,9 +18,13 @@ fun AirPlayTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
+    val ctx = LocalContext.current
+    if (remember(ctx) { ctx.isTvDevice() }) {
+        TvosMaterialTheme(content)
+        return
+    }
     val colorScheme = when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val ctx = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
         }
         darkTheme -> darkColorScheme()

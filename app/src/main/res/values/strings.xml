@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AirPlay Server</string>
+    <string name="app_name">AirPlay Receiver</string>
 
     <!-- Notification -->
     <string name="notification_channel">AirPlay Service</string>
@@ -201,4 +201,40 @@
     <string name="debug_audio_glitch">Glitch: trim=%1$d drop=%2$d sil=%3$d ur=%4$d xrun=%5$d</string>
     <string name="debug_audio_decode">Decode: %1$s</string>
     <string name="debug_clients">Senders: %1$d</string>
+
+    <!-- TV (tvOS-style) interface -->
+    <string name="tvos_btn_cancel">Cancel</string>
+    <string name="tvos_btn_turn_on">Turn On</string>
+    <string name="tvos_btn_turn_off">Turn Off</string>
+    <string name="tvos_btn_settings">Settings</string>
+    <string name="tvos_btn_diagnostics">Diagnostics</string>
+    <string name="tvos_btn_allow">Allow</string>
+    <string name="tvos_btn_open_settings">Open Settings</string>
+    <string name="tvos_btn_show_screen">Show Screen</string>
+    <string name="tvos_btn_now_playing">Now Playing</string>
+    <string name="tvos_status_off">Off</string>
+    <string name="tvos_status_ready">Ready</string>
+    <string name="tvos_status_connecting">Connecting</string>
+    <string name="tvos_status_mirroring">Mirroring</string>
+    <string name="tvos_status_playing">Playing</string>
+    <string name="tvos_status_permission">Needs access</string>
+    <string name="tvos_status_error">Error</string>
+    <string name="tvos_sub_off">The receiver is off. Turn it on to stream from your iPhone, iPad or Mac.</string>
+    <string name="tvos_sub_ready">Ready for your iPhone, iPad and Mac</string>
+    <string name="tvos_sub_connecting">Connected. Start playback or mirroring on your device.</string>
+    <string name="tvos_sub_mirroring">Your device is mirroring to this TV</string>
+    <string name="tvos_sub_playing">Playing audio from your device</string>
+    <string name="tvos_sub_permission">Allow access to nearby devices so your iPhone can find this TV</string>
+    <string name="tvos_sub_error">The receiver could not start. Try turning it on again.</string>
+    <string name="tvos_step_control_center">Open Control Center</string>
+    <string name="tvos_step_screen_mirroring">Choose Screen Mirroring</string>
+    <string name="tvos_step_choose">Pick “%1$s”</string>
+    <string name="tvos_now_playing">Now Playing</string>
+    <string name="tvos_cd_previous">Previous</string>
+    <string name="tvos_cd_next">Next</string>
+    <string name="tvos_pin_title">Enter this code on your device</string>
+    <string name="tvos_pin_subtitle">AirPlay needs it to confirm the connection</string>
+    <string name="tvos_mirroring_info">Mirroring to %1$s</string>
+    <string name="tvos_mirroring_info_res">Mirroring to %1$s · %2$s</string>
+    <string name="tvos_logs_count">%1$d entries</string>
 </resources>
