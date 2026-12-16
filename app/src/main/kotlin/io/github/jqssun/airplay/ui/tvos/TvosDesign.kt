@@ -49,6 +49,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -103,6 +104,9 @@ val TvosFont = FontFamily(
 val TvosDisplayFont = FontFamily(
     Font(R.font.inter_display_bold, FontWeight.Bold),
 )
+
+/** Soft drop shadow for text that sits on photos. */
+val TvosTextShadow = Shadow(color = Color.Black.copy(alpha = 0.38f), offset = Offset(0f, 2f), blurRadius = 14f)
 
 object TvosType {
     val Display = TextStyle(fontFamily = TvosDisplayFont, fontWeight = FontWeight.Bold, fontSize = 54.sp, lineHeight = 60.sp, letterSpacing = (-1.2).sp)
@@ -182,23 +186,29 @@ fun TvosButton(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     focusRequester: FocusRequester? = null,
+    compact: Boolean = false,
 ) {
     TvosSurface(
         onClick = onClick,
         shape = CircleShape,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.height(if (compact) 40.dp else 46.dp),
         focusRequester = focusRequester,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 28.dp),
+            modifier = Modifier.padding(horizontal = if (compact) 18.dp else 24.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
             if (icon != null) {
-                Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.width(10.dp))
+                Icon(icon, contentDescription = null, modifier = Modifier.size(if (compact) 18.dp else 21.dp))
+                Spacer(Modifier.width(if (compact) 8.dp else 10.dp))
             }
-            Text(text, style = TvosType.Headline, color = LocalContentColor.current, maxLines = 1)
+            Text(
+                text,
+                style = if (compact) TvosType.Callout.copy(fontWeight = FontWeight.SemiBold) else TvosType.Headline,
+                color = LocalContentColor.current,
+                maxLines = 1
+            )
         }
     }
 }
@@ -240,7 +250,7 @@ fun TvosStatusPill(text: String, dot: Color, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun TvosClock(modifier: Modifier = Modifier) {
+fun TvosClock(modifier: Modifier = Modifier, shadow: Boolean = false) {
     val context = LocalContext.current
     val format = remember(context) { DateFormat.getTimeFormat(context) }
     var now by remember { mutableStateOf(format.format(Date())) }
@@ -250,7 +260,13 @@ fun TvosClock(modifier: Modifier = Modifier) {
             delay(5_000)
         }
     }
-    Text(now, style = TvosType.Title3.copy(fontWeight = FontWeight.SemiBold), color = TvosColors.TextPrimary, modifier = modifier)
+    val style = TvosType.Title3.copy(fontWeight = FontWeight.SemiBold)
+    Text(
+        now,
+        style = if (shadow) style.copy(shadow = TvosTextShadow) else style,
+        color = TvosColors.TextPrimary,
+        modifier = modifier
+    )
 }
 
 /**

@@ -205,4 +205,53 @@
         <item>Większa stabilność</item>
         <item>Najwyższa stabilność</item>
     </string-array>
+    <string name="tvos_home_ready">Gotowy na AirPlay</string>
+    <string name="tvos_home_connecting">Łączenie…</string>
+    <string name="tvos_home_mirroring">Trwa klonowanie ekranu</string>
+    <string name="tvos_home_playing">Odtwarzanie muzyki</string>
+    <string name="tvos_home_off">Odbiornik wyłączony</string>
+    <string name="tvos_home_permission">Potrzebny dostęp do urządzeń w pobliżu</string>
+    <string name="tvos_home_error">Nie udało się uruchomić odbiornika</string>
+    <string name="tvos_btn_retry">Spróbuj ponownie</string>
+    <string name="tvos_cd_power_on">Włącz odbiornik</string>
+    <string name="tvos_cd_power_off">Wyłącz odbiornik</string>
+    <string name="tvos_photo_credit">Zdjęcie: %1$s · Unsplash</string>
+    <string name="tvos_update_pill">Aktualizacja</string>
+    <string name="tvos_update_downloading">Pobieranie %1$d%%</string>
+    <string name="tvos_update_installing">Instalowanie…</string>
+    <string name="tvos_mirroring_from">Klonowanie z: %1$s</string>
+    <string name="tvos_mirroring_generic">Klonowanie ekranu</string>
+    <string name="tvos_video_from">AirPlay z: %1$s</string>
+    <string name="tvos_video_airplay">AirPlay</string>
+    <string name="tvos_video_untitled">Wideo</string>
+    <string name="tvos_video_fit">Dopasuj</string>
+    <string name="tvos_video_fill">Wypełnij</string>
+    <string name="tvos_video_stretch">Rozciągnij</string>
+    <string name="tvos_cd_vinyl_style">Zmień wariant płyty, teraz: %1$s</string>
+    <string name="tvos_vinyl_black">Czarny</string>
+    <string name="tvos_vinyl_cover_color">Kolor okładki</string>
+    <string name="tvos_vinyl_clear">Przezroczysty</string>
+    <string name="tvos_vinyl_marble">Marmurkowy</string>
+    <string name="tvos_vinyl_splatter">Splatter</string>
+    <string name="tvos_vinyl_liquid">Liquid</string>
+    <string name="tvos_vinyl_split">Pół na pół</string>
+    <string name="tvos_vinyl_tricolor">Trzy kolory</string>
+    <string name="tvos_vinyl_picture">Picture disc</string>
+    <string name="setting_server_name_ascii">Bez polskich liter. Zamieniamy je na zwykłe, bo iPhone nie pokazuje takich nazw.</string>
+    <string name="setting_return_to_previous">Wracaj do poprzedniej aplikacji</string>
+    <string name="setting_return_to_previous_desc">Gdy AirPlay się skończy, telewizor wróci do tego, co było włączone wcześniej</string>
+    <string name="section_updates">Aktualizacje</string>
+    <string name="section_help">Pomoc</string>
+    <string name="setting_diagnostics_desc">Dziennik zdarzeń odbiornika</string>
+    <string name="update_check">Sprawdź</string>
+    <string name="update_checking">Sprawdzanie…</string>
+    <string name="update_latest">Masz najnowszą wersję</string>
+    <string name="update_available">Dostępna wersja %1$d</string>
+    <string name="update_install">Zainstaluj</string>
+    <string name="update_downloading">Pobieranie… %1$d%%</string>
+    <string name="update_installing">Instalowanie…</string>
+    <string name="update_permission">Zezwól tej aplikacji na instalowanie aplikacji, potem wróć tutaj</string>
+    <string name="update_failed">Nie udało się: %1$s</string>
+    <string name="update_version">Wersja %1$d</string>
+    <string name="update_version_dev">Wersja deweloperska</string>
 </resources>

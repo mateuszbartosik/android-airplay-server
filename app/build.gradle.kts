@@ -13,6 +13,12 @@ val localProps = Properties().apply {
 
 val allAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
 
+// CI passes its run number; it is also the release tag (tv-N) the in-app updater compares against
+val tvBuild = (System.getenv("TV_BUILD") ?: localProps.getProperty("tvBuild") ?: "0").trim().toIntOrNull() ?: 0
+val unsplashKey = (System.getenv("UNSPLASH_ACCESS_KEY") ?: localProps.getProperty("unsplashAccessKey") ?: "").trim()
+val updateRepo = (System.getenv("TV_UPDATE_REPO") ?: localProps.getProperty("updateRepo") ?: "").trim()
+fun quoted(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 android {
     namespace = "io.github.jqssun.airplay"
     compileSdk = 37
@@ -34,8 +40,11 @@ android {
         applicationId = "com.mateuszbartosik.airplaytv"
         minSdk = 23
         targetSdk = 37
-        versionCode = 39
-        versionName = "0.0.36-tv4"
+        versionCode = 1000 + tvBuild
+        versionName = if (tvBuild > 0) "tv-$tvBuild" else "tv-dev"
+        buildConfigField("int", "TV_BUILD", tvBuild.toString())
+        buildConfigField("String", "UNSPLASH_ACCESS_KEY", quoted(unsplashKey))
+        buildConfigField("String", "UPDATE_REPO", quoted(updateRepo))
 
         externalNativeBuild {
             cmake {
@@ -88,6 +97,7 @@ android {
     buildFeatures {
         compose = true
         prefab = true
+        buildConfig = true
     }
 }
 
@@ -126,6 +136,7 @@ dependencies {
     implementation(libs.media3.transformer)
     implementation(libs.kotlinx.coroutines)
     implementation(libs.oboe)
+    implementation(libs.androidx.palette)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

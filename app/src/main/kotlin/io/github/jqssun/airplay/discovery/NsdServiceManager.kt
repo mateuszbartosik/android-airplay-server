@@ -5,7 +5,7 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.net.wifi.WifiManager
 import android.util.Log
-import java.text.Normalizer
+import io.github.jqssun.airplay.AirPlayName
 
 data class MdnsService(val name: String, val type: String, val port: Int, val txt: Map<String, String>)
 
@@ -71,11 +71,7 @@ class NsdServiceManager(
         multicastLock = null
     }
 
-    private fun _asciiName(name: String): String =
-        Normalizer.normalize(name.replace('ł', 'l').replace('Ł', 'L'), Normalizer.Form.NFD)
-            .replace(Regex("\\p{M}+"), "")
-            .replace(Regex("[^\\x20-\\x7E]"), "")
-            .ifBlank { "AirPlay" }
+    private fun _asciiName(name: String): String = AirPlayName.sanitize(name)
 
     companion object {
         private const val TAG = "NsdServiceManager"

@@ -29,6 +29,9 @@ import io.github.jqssun.airplay.viewmodel.LocalNetworkAccess
 import io.github.jqssun.airplay.viewmodel.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
+import io.github.jqssun.airplay.ui.isTvDevice
+import io.github.jqssun.airplay.update.AppUpdater
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -91,6 +94,30 @@ class MainActivity : ComponentActivity() {
                 }.collect { on ->
                     if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
+        }
+
+        // TV: a session that brought the app up hands the screen back once it ends, like Apple TV
+        if (isTvDevice()) {
+            lifecycleScope.launch {
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    var sawSession = false
+                    viewModel.connectionCount.collectLatest { n ->
+                        if (n > 0) {
+                            sawSession = true
+                            return@collectLatest
+                        }
+                        if (!sawSession) return@collectLatest
+                        // senders often drop and reopen the connection between videos
+                        delay(RETURN_GRACE_MS)
+                        sawSession = false
+                        val svc = service ?: return@collectLatest
+                        val launched = svc.consumeLaunchedForSession()
+                        if (launched && viewModel.pref(Prefs.RETURN_TO_PREVIOUS).value) {
+                            moveTaskToBack(true)
+                        }
+                    }
                 }
             }
         }
@@ -163,8 +190,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        AirPlayService.appVisible = true
+        // opened by hand: whatever session comes next did not bring the app up
+        service?.let { if (it.connectionCount.value == 0) it.consumeLaunchedForSession() }
         _syncLocalNetwork()
         _refreshForeground()
+        AppUpdater.resumeAfterPermission(this)
     }
 
     fun enterPip() {
@@ -199,12 +230,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        AirPlayService.appVisible = false
         // never stop mid-session
         if (!viewModel.pref(Prefs.RUN_IN_BACKGROUND).value && !isChangingConfigurations &&
             viewModel.serverState.value == AirPlayService.ServerState.RUNNING &&
             viewModel.connectionCount.value == 0) {
             viewModel.stopServer()
         }
+    }
+
+    companion object {
+        private const val RETURN_GRACE_MS = 1_500L
     }
 
     override fun onDestroy() {

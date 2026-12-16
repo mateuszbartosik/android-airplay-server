@@ -25,4 +25,6 @@ interface RaopCallbackHandler {
     fun onVideoStop()
     // fired per sender GET /playback-info poll; polling starts before /play
     fun onVideoSessionPoll()
+    // the sender's device name and model, reported on every session setup
+    fun onClientInfo(name: String, model: String)
 }

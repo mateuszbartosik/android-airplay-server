@@ -69,6 +69,8 @@ void android_callbacks_init(android_callback_ctx_t *ctx, JNIEnv *env, jobject ca
     ctx->on_video_rate = (*env)->GetMethodID(env, cls, "onVideoRate", "(F)V");
     ctx->on_video_stop = (*env)->GetMethodID(env, cls, "onVideoStop", "()V");
     ctx->on_video_session_poll = (*env)->GetMethodID(env, cls, "onVideoSessionPoll", "()V");
+    ctx->on_client_info = (*env)->GetMethodID(env, cls, "onClientInfo", "(Ljava/lang/String;Ljava/lang/String;)V");
+    if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionClear(env); ctx->on_client_info = NULL; }
     (*env)->DeleteLocalRef(env, cls);
 }
 
@@ -291,6 +293,44 @@ static void _register_client(void *cls, const char *device_id, const char *pk_st
     LOGI("registered client pk (slot %d)", ctx->registered_count);
 }
 
+/* JNI wants modified UTF-8: drop 4-byte sequences (emoji) instead of risking an abort */
+static jstring _new_jstring_safe(JNIEnv *env, const char *in) {
+    if (!in) in = "";
+    size_t n = strlen(in);
+    char *buf = (char *)malloc(n + 1);
+    if (!buf) return NULL;
+    size_t o = 0;
+    for (size_t i = 0; i < n;) {
+        unsigned char c = (unsigned char)in[i];
+        size_t len = c < 0x80 ? 1 : (c >> 5) == 0x6 ? 2 : (c >> 4) == 0xE ? 3 : (c >> 3) == 0x1E ? 4 : 1;
+        if (i + len > n) break;
+        int ok = len < 4 && (len == 1 ? c < 0x80 : 1);
+        for (size_t k = 1; ok && k < len; k++) ok = (((unsigned char)in[i + k]) & 0xC0) == 0x80;
+        if (ok) { memcpy(buf + o, in + i, len); o += len; }
+        i += len;
+    }
+    buf[o] = 0;
+    jstring js = (*env)->NewStringUTF(env, buf);
+    free(buf);
+    return js;
+}
+
+/* the sender's own name ("iPhone Mateusz") and model, sent with every session setup */
+static void _report_client_request(void *cls, char *deviceid, char *model, char *name, bool *admit) {
+    android_callback_ctx_t *ctx = (android_callback_ctx_t *)cls;
+    (void)deviceid;
+    if (admit) *admit = true;
+    if (!ctx->on_client_info) return;
+    JNIEnv *env = _get_env(ctx);
+    if (!env) return;
+    jstring jname = _new_jstring_safe(env, name);
+    jstring jmodel = _new_jstring_safe(env, model);
+    if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionClear(env); return; }
+    (*env)->CallVoidMethod(env, ctx->callback_obj, ctx->on_client_info, jname, jmodel);
+    if (jname) (*env)->DeleteLocalRef(env, jname);
+    if (jmodel) (*env)->DeleteLocalRef(env, jmodel);
+}
+
 static bool _check_register(void *cls, const char *pk_str) {
     android_callback_ctx_t *ctx = (android_callback_ctx_t *)cls;
     for (int i = 0; i < ctx->registered_count; i++) {
@@ -411,6 +451,7 @@ void android_callbacks_fill(raop_callbacks_t *cbs, android_callback_ctx_t *ctx) 
     cbs->audio_set_progress = _audio_set_progress;
     cbs->audio_get_format = _audio_get_format;
     cbs->video_report_size = _video_report_size;
+    cbs->report_client_request = _report_client_request;
     cbs->mirror_video_running = _mirror_video_running;
     cbs->display_pin = _display_pin;
     cbs->video_set_codec = _video_set_codec;

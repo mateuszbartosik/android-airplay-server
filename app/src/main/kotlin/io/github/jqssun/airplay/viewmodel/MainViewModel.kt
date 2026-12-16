@@ -100,6 +100,9 @@ class MainViewModel @Inject constructor(app: Application) : AndroidViewModel(app
     private val _connectionCount = MutableStateFlow(0)
     val connectionCount: StateFlow<Int> = _connectionCount.asStateFlow()
 
+    private val _senderName = MutableStateFlow("")
+    val senderName: StateFlow<String> = _senderName.asStateFlow()
+
     private val _pinCode = MutableStateFlow<String?>(null)
     val pinCode: StateFlow<String?> = _pinCode.asStateFlow()
 
@@ -378,6 +381,7 @@ class MainViewModel @Inject constructor(app: Application) : AndroidViewModel(app
         service?.let {
             _serverState.value = it.serverState.value
             _connectionCount.value = it.connectionCount.value
+            _senderName.value = it.senderName.value
             _videoAspect.value = it.videoAspect.value
             _videoResolution.value = it.videoResolution.value
             _audioOnly.value = it.audioOnly.value

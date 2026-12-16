@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -30,17 +31,32 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import io.github.jqssun.airplay.AirPlayName
 import io.github.jqssun.airplay.Prefs
 import io.github.jqssun.airplay.R
 import io.github.jqssun.airplay.appSettingsIntent
+import io.github.jqssun.airplay.update.AppUpdater
+import io.github.jqssun.airplay.update.UpdateState
 import io.github.jqssun.airplay.viewmodel.MainViewModel
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import kotlin.math.roundToInt
 
+/**
+ * [onDiagnostics] and [updates] are TV extras: a link to the log and the in-app updater,
+ * placed near the end of the list like on Apple TV.
+ */
 @Composable
-fun SettingsScreen(viewModel: MainViewModel) {
+fun SettingsScreen(
+    viewModel: MainViewModel,
+    onDiagnostics: (() -> Unit)? = null,
+    updates: (@Composable () -> Unit)? = null,
+) {
+    val tv = isTv()
     val serverName by viewModel.pref(Prefs.SERVER_NAME).collectAsState()
+    val returnToPrevious by viewModel.pref(Prefs.RETURN_TO_PREVIOUS).collectAsState()
     val h265 by viewModel.pref(Prefs.H265).collectAsState()
     val enforceSdr by viewModel.pref(Prefs.ENFORCE_SDR).collectAsState()
     val alacEnabled by viewModel.pref(Prefs.ALAC_ENABLED).collectAsState()
@@ -95,7 +111,9 @@ fun SettingsScreen(viewModel: MainViewModel) {
         SettingTextField(
             label = stringResource(R.string.setting_server_name),
             value = serverName,
-            onCommit = { viewModel.set(Prefs.SERVER_NAME, it) }
+            // the iPhone hides receivers whose names carry letters like ą or ł
+            onCommit = { viewModel.set(Prefs.SERVER_NAME, AirPlayName.sanitize(it)) },
+            description = if (tv) stringResource(R.string.setting_server_name_ascii) else null
         )
 
         SettingTextField(
@@ -181,6 +199,15 @@ fun SettingsScreen(viewModel: MainViewModel) {
             }
         )
 
+        if (tv) {
+            SettingSwitch(
+                title = stringResource(R.string.setting_return_to_previous),
+                description = stringResource(R.string.setting_return_to_previous_desc),
+                checked = returnToPrevious,
+                onCheckedChange = { viewModel.set(Prefs.RETURN_TO_PREVIOUS, it) }
+            )
+        }
+
         SectionHeader(stringResource(R.string.section_display))
 
         SettingSwitch(
@@ -242,6 +269,23 @@ fun SettingsScreen(viewModel: MainViewModel) {
             checked = syncClientVolume,
             onCheckedChange = { viewModel.set(Prefs.SYNC_CLIENT_VOLUME, it) }
         )
+
+        if (updates != null) {
+            SectionHeader(stringResource(R.string.section_updates))
+            updates()
+        }
+
+        if (onDiagnostics != null) {
+            SectionHeader(stringResource(R.string.section_help))
+            ListItem(
+                modifier = Modifier
+                    .dpadFocus(RectangleShape)
+                    .clickable(onClick = onDiagnostics),
+                headlineContent = { Text(stringResource(R.string.tvos_btn_diagnostics)) },
+                supportingContent = { Text(stringResource(R.string.setting_diagnostics_desc)) },
+                trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) }
+            )
+        }
 
         SectionHeader(stringResource(R.string.section_developer))
 
@@ -804,5 +848,50 @@ private fun SettingSwitch(
         headlineContent = { Text(title) },
         supportingContent = { Text(description) },
         trailingContent = { Switch(checked = checked, onCheckedChange = null) }
+    )
+}
+
+/** Version, a check button and, when there is one, the newer build ready to install. */
+@Composable
+fun TvUpdateRows(state: UpdateState, onCheck: () -> Unit, onInstall: () -> Unit) {
+    val current = AppUpdater.currentBuild
+    val (status, action) = when (state) {
+        UpdateState.Idle -> null to stringResource(R.string.update_check)
+        UpdateState.Checking -> stringResource(R.string.update_checking) to null
+        UpdateState.UpToDate -> stringResource(R.string.update_latest) to stringResource(R.string.update_check)
+        is UpdateState.Available -> stringResource(R.string.update_available, state.build) to stringResource(R.string.update_install)
+        is UpdateState.Downloading -> stringResource(R.string.update_downloading, (state.progress * 100).roundToInt()) to null
+        is UpdateState.Installing -> stringResource(R.string.update_installing) to null
+        UpdateState.NeedsPermission -> stringResource(R.string.update_permission) to stringResource(R.string.update_install)
+        is UpdateState.Failed -> stringResource(R.string.update_failed, state.reason) to stringResource(R.string.update_check)
+    }
+    val onClick: (() -> Unit)? = when (state) {
+        is UpdateState.Available, UpdateState.NeedsPermission -> onInstall
+        UpdateState.Idle, UpdateState.UpToDate, is UpdateState.Failed -> onCheck
+        else -> null
+    }
+    ListItem(
+        modifier = Modifier
+            .dpadFocus(RectangleShape)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier.focusable()),
+        headlineContent = {
+            Text(
+                if (current > 0) stringResource(R.string.update_version, current)
+                else stringResource(R.string.update_version_dev)
+            )
+        },
+        supportingContent = status?.let { { Text(it) } },
+        trailingContent = {
+            when {
+                state is UpdateState.Downloading -> CircularProgressIndicator(
+                    progress = { state.progress },
+                    modifier = Modifier.size(28.dp),
+                    strokeWidth = 3.dp
+                )
+                state is UpdateState.Checking || state is UpdateState.Installing ->
+                    CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
+                action != null -> Text(action, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
+        }
     )
 }

@@ -31,11 +31,10 @@ jobs:
           java-version: "21"
           cache: "gradle"
 
-      # Signing key: repository secrets win (TV_SIGNING_KEY = base64 .jks, TV_SIGNING_PASSWORD).
-      # Without them, a key is generated once and kept in the Actions cache, so builds keep
-      # installing over each other while the cache lives.
-      - name: Restore signing key
-        id: keycache
+      # Signing key: signing/tv.jks.enc is the release keystore, encrypted with the
+      # TV_SIGNING_PASSWORD secret. One key for every build, so updates install over each other.
+      # Without the secret the build falls back to a throwaway key kept in the Actions cache.
+      - name: Restore fallback signing key
         uses: actions/cache@v4
         with:
           path: ~/.tv-signing
@@ -43,25 +42,35 @@ jobs:
 
       - name: Prepare signing key
         env:
-          KEY_B64: ${{ secrets.TV_SIGNING_KEY }}
           KEY_PASS: ${{ secrets.TV_SIGNING_PASSWORD }}
         run: |
           mkdir -p ~/.tv-signing
-          if [ -n "$KEY_B64" ] && [ -n "$KEY_PASS" ]; then
-            echo "$KEY_B64" | base64 -d > ~/.tv-signing/key.jks
-            printf '%s' "$KEY_PASS" > ~/.tv-signing/pass
-          elif [ ! -f ~/.tv-signing/key.jks ]; then
-            openssl rand -hex 24 > ~/.tv-signing/pass
-            keytool -genkeypair -keystore ~/.tv-signing/key.jks -storetype PKCS12 -alias tv \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$(cat ~/.tv-signing/pass)" -keypass "$(cat ~/.tv-signing/pass)" \
-              -dname "CN=AirPlay TV"
+          if [ -n "$KEY_PASS" ] && [ -f signing/tv.jks.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in signing/tv.jks.enc \
+              -out "$RUNNER_TEMP/tv.jks" -pass env:KEY_PASS
+            STORE="$RUNNER_TEMP/tv.jks"
+            PASS="$KEY_PASS"
+            echo "Signing with the release key"
+          else
+            if [ ! -f ~/.tv-signing/key.jks ]; then
+              openssl rand -hex 24 > ~/.tv-signing/pass
+              keytool -genkeypair -keystore ~/.tv-signing/key.jks -storetype PKCS12 -alias tv \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -storepass "$(cat ~/.tv-signing/pass)" -keypass "$(cat ~/.tv-signing/pass)" \
+                -dname "CN=AirPlay TV"
+            fi
+            STORE="$HOME/.tv-signing/key.jks"
+            PASS="$(cat ~/.tv-signing/pass)"
+            echo "::warning::TV_SIGNING_PASSWORD is not set, signing with a temporary key"
           fi
-          PASS="$(cat ~/.tv-signing/pass)"
-          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=tv\nkeyPassword=%s\n' "$HOME/.tv-signing/key.jks" "$PASS" "$PASS" > local.properties
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=tv\nkeyPassword=%s\n' "$STORE" "$PASS" "$PASS" > local.properties
 
       - name: Build
         id: build
+        env:
+          TV_BUILD: ${{ github.run_number }}
+          TV_UPDATE_REPO: ${{ github.repository }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: |
           chmod +x ./gradlew
           set -o pipefail

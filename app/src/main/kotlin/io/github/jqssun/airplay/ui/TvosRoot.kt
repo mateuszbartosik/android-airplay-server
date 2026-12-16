@@ -62,7 +62,16 @@ import androidx.media3.common.C
 import io.github.jqssun.airplay.Prefs
 import io.github.jqssun.airplay.R
 import io.github.jqssun.airplay.service.AirPlayService.ServerState
+import io.github.jqssun.airplay.ui.tvos.CoverColors
+import io.github.jqssun.airplay.ui.tvos.PhotoBackdropState
 import io.github.jqssun.airplay.ui.tvos.TvosButton
+import io.github.jqssun.airplay.ui.tvos.VinylStyle
+import io.github.jqssun.airplay.ui.tvos.extractCoverColors
+import io.github.jqssun.airplay.ui.tvos.softBlur
+import io.github.jqssun.airplay.update.AppUpdater
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import kotlin.random.Random
 import io.github.jqssun.airplay.ui.tvos.TvosColors
 import io.github.jqssun.airplay.ui.tvos.TvosHomeScreen
 import io.github.jqssun.airplay.ui.tvos.TvosHomeState
@@ -97,6 +106,7 @@ fun TvosRoot(
     onFullscreenChange: (Boolean) -> Unit,
     onLocalNetwork: () -> Unit,
 ) {
+    val context = LocalContext.current
     val serverState by viewModel.serverState.collectAsState()
     val localNetwork by viewModel.localNetwork.collectAsState()
     val connections by viewModel.connectionCount.collectAsState()
@@ -104,6 +114,7 @@ fun TvosRoot(
     val audioOnly by viewModel.audioOnly.collectAsState()
     val pin by viewModel.pinCode.collectAsState()
     val serverName by viewModel.pref(Prefs.SERVER_NAME).collectAsState()
+    val update by AppUpdater.state.collectAsState()
 
     val grant = serverState != ServerState.RUNNING && localNetwork != LocalNetworkAccess.GRANTED
     val status = when {
@@ -122,6 +133,7 @@ fun TvosRoot(
         if (status == TvosReceiverStatus.PLAYING_AUDIO && page == TvosPage.HOME) page = TvosPage.NOW_PLAYING
         if (status != TvosReceiverStatus.PLAYING_AUDIO && page == TvosPage.NOW_PLAYING) page = TvosPage.HOME
     }
+    LaunchedEffect(Unit) { AppUpdater.autoCheck(context) }
 
     var address by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
@@ -130,9 +142,11 @@ fun TvosRoot(
             delay(15_000)
         }
     }
+    // kept here so the photo doesn't restart after a trip to Settings
+    val backdrop = remember { PhotoBackdropState() }
 
     if (fullscreen) {
-        TvosMirrorScreen(viewModel, video, serverName, onExit = { onFullscreenChange(false) })
+        TvosMirrorScreen(viewModel, video, onExit = { onFullscreenChange(false) })
     } else {
         AnimatedContent(
             targetState = page,
@@ -144,16 +158,17 @@ fun TvosRoot(
                     state = TvosHomeState(
                         serverName = serverName,
                         status = status,
-                        address = address,
-                        permissionNeedsSettings = localNetwork == LocalNetworkAccess.SETTINGS
+                        permissionNeedsSettings = localNetwork == LocalNetworkAccess.SETTINGS,
+                        update = update,
                     ),
+                    backdrop = backdrop,
                     onStart = viewModel::startServer,
                     onStop = viewModel::stopServer,
                     onGrant = onLocalNetwork,
                     onShowScreen = { onFullscreenChange(true) },
                     onShowNowPlaying = { page = TvosPage.NOW_PLAYING },
                     onSettings = { page = TvosPage.SETTINGS },
-                    onDiagnostics = { page = TvosPage.DIAGNOSTICS },
+                    onInstallUpdate = { AppUpdater.install(context) },
                 )
                 TvosPage.NOW_PLAYING -> TvosNowPlayingRoute(viewModel, onBack = { page = TvosPage.HOME })
                 TvosPage.SETTINGS -> TvosPanelScreen(
@@ -162,13 +177,25 @@ fun TvosRoot(
                     icon = Icons.Rounded.Settings,
                     onBack = { page = TvosPage.HOME }
                 ) {
-                    SettingsScreen(viewModel)
+                    SettingsScreen(
+                        viewModel,
+                        onDiagnostics = { page = TvosPage.DIAGNOSTICS },
+                        updates = if (AppUpdater.enabled) {
+                            {
+                                TvUpdateRows(
+                                    state = update,
+                                    onCheck = { AppUpdater.check(context) },
+                                    onInstall = { AppUpdater.install(context) }
+                                )
+                            }
+                        } else null
+                    )
                 }
                 TvosPage.DIAGNOSTICS -> TvosPanelScreen(
                     title = stringResource(R.string.tvos_btn_diagnostics),
                     subtitle = address,
                     icon = Icons.Rounded.Info,
-                    onBack = { page = TvosPage.HOME }
+                    onBack = { page = TvosPage.SETTINGS }
                 ) {
                     TvosLogs(viewModel)
                 }
@@ -184,16 +211,15 @@ fun TvosRoot(
 private fun TvosMirrorScreen(
     viewModel: MainViewModel,
     video: @Composable () -> Unit,
-    serverName: String,
     onExit: () -> Unit,
 ) {
     BackHandler(onBack = onExit)
-    val videoResolution by viewModel.videoResolution.collectAsState()
+    val sender by viewModel.senderName.collectAsState()
     val debugEnabled by viewModel.pref(Prefs.DEBUG_ENABLED).collectAsState()
     val debugInfo by viewModel.debugInfo.collectAsState()
     var infoTick by remember { mutableIntStateOf(0) }
     var showInfo by remember { mutableStateOf(true) }
-    LaunchedEffect(infoTick, videoResolution) {
+    LaunchedEffect(infoTick, sender) {
         showInfo = true
         delay(4_000)
         showInfo = false
@@ -221,10 +247,10 @@ private fun TvosMirrorScreen(
             exit = fadeOut() + slideOutVertically { -it },
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 28.dp)
         ) {
-            val label = if (videoResolution.isNotEmpty()) {
-                stringResource(R.string.tvos_mirroring_info_res, serverName, videoResolution)
+            val label = if (sender.isNotEmpty()) {
+                stringResource(R.string.tvos_mirroring_from, sender)
             } else {
-                stringResource(R.string.tvos_mirroring_info, serverName)
+                stringResource(R.string.tvos_mirroring_generic)
             }
             TvosStatusPill(text = label, dot = TvosColors.Green)
         }
@@ -233,6 +259,8 @@ private fun TvosMirrorScreen(
         }
     }
 }
+
+private val VINYL_ORDER = VinylStyle.entries
 
 @Composable
 private fun TvosNowPlayingRoute(viewModel: MainViewModel, onBack: () -> Unit) {
@@ -254,18 +282,43 @@ private fun TvosNowPlayingRoute(viewModel: MainViewModel, onBack: () -> Unit) {
             delay(500)
         }
     }
-    val cover = remember(track.coverArt) { track.coverArt?.asImageBitmap() }
+    val art = track.coverArt
+    val cover = remember(art) { art?.asImageBitmap() }
+    // colours and the soft background are worked out once per cover, off the main thread
+    var colors by remember { mutableStateOf(CoverColors.Default) }
+    var coverBlur by remember { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(art) {
+        if (art == null) {
+            colors = CoverColors.Default
+            coverBlur = null
+            return@LaunchedEffect
+        }
+        val (c, b) = withContext(Dispatchers.Default) {
+            runCatching { extractCoverColors(art) }.getOrDefault(CoverColors.Default) to
+                runCatching { softBlur(art).asImageBitmap() }.getOrNull()
+        }
+        colors = c
+        coverBlur = b
+    }
     val vinyl by viewModel.pref(Prefs.NOW_PLAYING_VINYL).collectAsState()
+    val styleName by viewModel.pref(Prefs.NOW_PLAYING_VINYL_STYLE).collectAsState()
+    val style = remember(styleName) { VinylStyle.entries.firstOrNull { it.name == styleName } ?: VinylStyle.BLACK }
+    var liquidSeed by remember { mutableIntStateOf(1 + Random.nextInt(400)) }
     TvosNowPlayingScreen(
         state = TvosNowPlayingState(
             title = track.title,
             artist = track.artist,
             album = track.album,
             cover = cover,
+            coverBlur = coverBlur,
             positionMs = position,
             durationMs = duration,
             playing = playing,
             vinyl = vinyl,
+            vinylStyle = style,
+            colors = colors,
+            vinylSeed = (track.album + "\u0000" + track.artist).hashCode(),
+            liquidSeed = liquidSeed,
         ),
         onPrevious = { viewModel.dacpPlayer?.seekToPrevious() },
         onPlayPause = {
@@ -277,6 +330,12 @@ private fun TvosNowPlayingRoute(viewModel: MainViewModel, onBack: () -> Unit) {
         },
         onNext = { viewModel.dacpPlayer?.seekToNext() },
         onToggleVinyl = { viewModel.set(Prefs.NOW_PLAYING_VINYL, !vinyl) },
+        onNextVinylStyle = {
+            val next = VINYL_ORDER[(VINYL_ORDER.indexOf(style) + 1) % VINYL_ORDER.size]
+            // every time Liquid comes round it pours a new pattern
+            if (next == VinylStyle.LIQUID) liquidSeed = 1 + Random.nextInt(400)
+            viewModel.set(Prefs.NOW_PLAYING_VINYL_STYLE, next.name)
+        },
     )
 }
 
@@ -291,20 +350,6 @@ private fun TvosLogs(viewModel: MainViewModel) {
         if (logs.isNotEmpty() && !listFocused) listState.scrollToItem(logs.size - 1)
     }
     Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.tvos_logs_count, logs.size),
-                style = TvosType.Headline,
-                color = TvosColors.TextSecondary,
-                modifier = Modifier.weight(1f)
-            )
-            TvosButton(
-                text = stringResource(R.string.btn_clear),
-                icon = Icons.Rounded.DeleteSweep,
-                onClick = viewModel::clearLogs
-            )
-        }
-        Spacer(Modifier.height(16.dp))
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(14.dp),
@@ -323,8 +368,11 @@ private fun TvosLogs(viewModel: MainViewModel) {
                     if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (e.key) {
                         Key.DirectionDown -> {
-                            scope.launch { listState.animateScrollBy(260f) }
-                            true
+                            // at the end of the log, down moves on to the Clear button
+                            if (!listState.canScrollForward) false else {
+                                scope.launch { listState.animateScrollBy(260f) }
+                                true
+                            }
                         }
                         Key.DirectionUp -> {
                             val atTop = listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
@@ -342,6 +390,12 @@ private fun TvosLogs(viewModel: MainViewModel) {
                 Text(line, style = TvosType.Mono, color = TvosColors.TextSecondary)
             }
         }
+        Spacer(Modifier.height(16.dp))
+        TvosButton(
+            text = stringResource(R.string.btn_clear),
+            icon = Icons.Rounded.DeleteSweep,
+            onClick = viewModel::clearLogs
+        )
     }
 }
 

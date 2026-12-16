@@ -167,6 +167,10 @@ fun MainScreen(
             }
             return
         }
+        if (isTv()) {
+            TvosVideoScreen(viewModel = viewModel, active = videoPlaybackActive)
+            return
+        }
         val overlayTick by viewModel.videoOverlayTick.collectAsState()
         val playing by viewModel.videoPlaying.collectAsState()
         val positionMs by viewModel.videoPositionMs.collectAsState()

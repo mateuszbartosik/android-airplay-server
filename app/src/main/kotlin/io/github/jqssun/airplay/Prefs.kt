@@ -113,7 +113,10 @@ object Prefs {
     val ADVERTISE_MIRRORING = bool("advertise_mirroring", true, restart = true)
     val ADVERTISE_AUDIO = bool("advertise_audio", true, restart = true)
     val LAUNCH_ON_CONNECT = bool("launch_on_connect", true)
+    // TV: when a session that opened the app ends, hand the screen back to what was on before
+    val RETURN_TO_PREVIOUS = bool("return_to_previous", true)
     val USB_ONLY = bool("usb_only", false, restart = true)
     // TV "Now Playing": show the artwork as a spinning record
     val NOW_PLAYING_VINYL = bool("now_playing_vinyl", false)
+    val NOW_PLAYING_VINYL_STYLE = str("now_playing_vinyl_style", "BLACK")
 }

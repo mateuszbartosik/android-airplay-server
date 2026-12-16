@@ -32,6 +32,7 @@ import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import androidx.media.app.NotificationCompat as MediaNotificationCompat
+import io.github.jqssun.airplay.AirPlayName
 import io.github.jqssun.airplay.MainActivity
 import io.github.jqssun.airplay.Prefs
 import io.github.jqssun.airplay.R
@@ -103,6 +104,15 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
 
     private val _connectionCount = MutableStateFlow(0)
     val connectionCount = _connectionCount.asStateFlow()
+
+    // name the sender gives itself ("iPhone Mateusz"); empty until a session sets up
+    private val _senderName = MutableStateFlow("")
+    val senderName = _senderName.asStateFlow()
+
+    // true when this session brought the app to the front, so it can step back once it ends
+    @Volatile var launchedForSession = false
+        private set
+    fun consumeLaunchedForSession(): Boolean = launchedForSession.also { launchedForSession = false }
 
     private val _videoAspect = MutableStateFlow(16f / 9f)
     val videoAspect = _videoAspect.asStateFlow()
@@ -367,7 +377,8 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
             _failStart()
             return
         }
-        val effectiveName = prefs[Prefs.SERVER_NAME].ifBlank { Prefs.SERVER_NAME.def }
+        // iPhones don't list receivers whose names carry letters like ą or ł, so advertise plain ASCII
+        val effectiveName = AirPlayName.sanitize(prefs[Prefs.SERVER_NAME].ifBlank { Prefs.SERVER_NAME.def })
 
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "airplay:server").apply { acquire() }
@@ -560,6 +571,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         _durationMs.value = 0
         _serverState.value = ServerState.STOPPED
         _connectionCount.value = 0
+        _senderName.value = ""
         _clientVol = null
         _clientVolDriveEnd()
         _applyClientVol()
@@ -645,6 +657,12 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
 
     override fun onVideoData(data: ByteArray, ntpTimeNs: Long, isH265: Boolean) {
         videoRenderer.feedFrame(data, ntpTimeNs, isH265)
+    }
+
+    override fun onClientInfo(name: String, model: String) {
+        val clean = name.trim()
+        if (clean.isNotEmpty()) _senderName.value = clean
+        log("Sender: ${clean.ifEmpty { "?" }}${if (model.isNotBlank()) " ($model)" else ""}")
     }
 
     override fun onVideoSessionPoll() {
@@ -797,7 +815,11 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         val firstConnection = _connectionCount.value == 0
         _connectionCount.value++
         log("Sender connected (${_connectionCount.value})")
-        if (firstConnection && shouldLaunchOnConnect()) launchMainActivity()
+        if (firstConnection && shouldLaunchOnConnect()) {
+            // keep a flag from a session that just reconnected; only an explicit open clears it
+            if (!appVisible) launchedForSession = true
+            launchMainActivity()
+        }
     }
 
     override fun onConnectionDestroy() {
@@ -825,6 +847,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
                 _applyClientVol()
             }
             mediaSession?.isActive = false
+            _senderName.value = ""
             _refreshDacpPlayer()
             _updateMediaNotification()
         }
@@ -1177,6 +1200,8 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     }
 
     companion object {
+        /** Set by MainActivity while it is on screen. */
+        @Volatile var appVisible = false
         private const val TAG = "AirPlayService"
         private const val CLIENT_VOL_EPS = 0.033f
         private const val CLIENT_VOL_MAX_STEPS = 32
