@@ -1,0 +1,400 @@
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-dhparam.d.tmp -c -o apps/openssl-bin-dhparam.o apps/dhparam.c
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-ec.d.tmp -c -o apps/openssl-bin-ec.o apps/ec.c
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDR1 warning generatedOID_API__ 23
+C/C++:       |         ^
+C/C++: .
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-ecparam.d.tmp -c -o apps/openssl-bin-ecparam.o apps/ecparam.c
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-fipsinstall.d.tmp -c -o apps/openssl-bin-fipsinstall.o apps/fipsinstall.c
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-genpkey.d.tmp -c -o apps/openssl-bin-genpkey.o apps/genpkey.c
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/In file included from <built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++: <built-in>:401:
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line><built-in>:393:9: note: previous definition is here
+C/C++: :  393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-pkeyparam.d.tmp -c -o apps/openssl-bin-pkeyparam.o apps/pkeyparam.c
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-rand.d.tmp -c -o apps/openssl-bin-rand.o apps/rand.c
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__In file included from <built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:  23
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++:       <built-in>:393:9: note: previous definition is here
+C/C++:   |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-verify.d.tmp -c -o apps/openssl-bin-verify.o apps/verify.c
+C/C++: x86_64-linux-android23-clang  -Iapps -I. -Iinclude -Iapps/include  -fPIE -pthread -Wa,--noexecstack -Qunused-arguments -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -DOPENSSL_BUILDING_OPENSSL -DNDEBUG -D__ANDROID_API__=23 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/src/main/cpp=. -ffile-prefix-map=/home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64=. -ffile-prefix-map=/usr/local/lib/android/sdk/ndk/27.0.12077973=. -Qunused-arguments -MMD -MF apps/openssl-bin-version.d.tmp -c -o apps/openssl-bin-version.o apps/version.c
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:401:
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<command line>:6:9: warning: '__ANDROID_API__' macro redefined [-Wmacro-redefined]
+C/C++:     6 | #define __ANDROID_API__ 23
+C/C++:       |         ^
+C/C++: /home/runner/work/android-airplay-server/android-airplay-server/app/.cxx/RelWithDebInfo/r2a351c2/x86_64/<built-in>:393:9: note: previous definition is here
+C/C++:   393 | #define __ANDROID_API__ __ANDROID_MIN_SDK_VERSION__
+C/C++:       |         ^
+C/C++: 1 warning generated.
+
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseArtProfile
+> Task :app:generateReleaseBuildConfig
+> Task :app:generateReleaseResources
+> Task :app:stripReleaseDebugSymbols
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:javaPreCompileRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources
+> Task :app:generateReleaseRFile
+> Task :app:mergeReleaseNativeDebugMetadata
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:processReleaseManifestForPackage
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processReleaseResources
+> Task :app:optimizeReleaseResources
+> Task :app:kspReleaseKotlin
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/android-airplay-server/android-airplay-server/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt:226:48 The corresponding parameter in the supertype 'ComponentActivity' is named 'isInPictureInPictureMode'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/android-airplay-server/android-airplay-server/app/src/main/kotlin/io/github/jqssun/airplay/audio/DacpController.kt:66:24 'fun resolveService(p0: NsdServiceInfo!, p1: NsdManager.ResolveListener!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/android-airplay-server/android-airplay-server/app/src/main/kotlin/io/github/jqssun/airplay/audio/DacpController.kt:71:31 'var host: InetAddress!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/android-airplay-server/android-airplay-server/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt:342:18 This declaration is in a preview state and can be changed in a backwards-incompatible manner with a best-effort migration. Its usage should be marked with '@kotlinx.coroutines.FlowPreview' or '@OptIn(kotlinx.coroutines.FlowPreview::class)' if you accept the drawback of relying on preview API
+w: file:///home/runner/work/android-airplay-server/android-airplay-server/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt:355:18 This declaration is in a preview state and can be changed in a backwards-incompatible manner with a best-effort migration. Its usage should be marked with '@kotlinx.coroutines.FlowPreview' or '@OptIn(kotlinx.coroutines.FlowPreview::class)' if you accept the drawback of relying on preview API
+w: file:///home/runner/work/android-airplay-server/android-airplay-server/app/src/main/kotlin/io/github/jqssun/airplay/ui/VideoControls.kt:218:33 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:hiltCollectClassesRelease
+> Task :app:processReleaseJavaRes
+> Task :app:hiltAggregateDepsRelease
+> Task :app:mergeReleaseJavaResource
+> Task :app:hiltJavaCompileRelease
+> Task :app:transformReleaseClassesWithAsm
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/android-airplay-server/android-airplay-server/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6m 43s
+58 actionable tasks: 58 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.1/userguide/configuration_cache_enabling.html
