@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -54,6 +55,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -84,6 +86,7 @@ import io.github.jqssun.airplay.ui.requestFocusUntilLanded
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -278,9 +281,13 @@ private fun DriftingArtwork(blur: ImageBitmap, b: Color, c: Color) {
         0f, 1f, infiniteRepeatable(tween(13_000, easing = LinearEasing), RepeatMode.Reverse), label = "drift3"
     )
     val saturate = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(1.15f) }) }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds()) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
+        // A square as wide as the screen's diagonal plus the longest drift covers every corner
+        // at any angle; a screen-shaped layer leaves black wedges when it turns.
+        val shift = DRIFT_FRAMES.maxOf { hypot(it[0] * maxWidth.value, it[1] * maxHeight.value) }
+        val side = (hypot(maxWidth.value, maxHeight.value) + 2f * shift + 8f).dp
         Image(
             bitmap = blur,
             contentDescription = null,
@@ -288,14 +295,14 @@ private fun DriftingArtwork(blur: ImageBitmap, b: Color, c: Color) {
             filterQuality = FilterQuality.High,
             colorFilter = saturate,
             modifier = Modifier
-                .fillMaxSize()
+                .align(Alignment.Center)
+                .requiredSize(side)
                 .graphicsLayer {
                     val k = keyframes(t1, DRIFT_FRAMES)
-                    // the layer is 24% larger than the screen, like the inset:-12% in the prototype
-                    scaleX = 1.24f * k[3]
-                    scaleY = 1.24f * k[3]
-                    translationX = k[0] * w * 1.24f
-                    translationY = k[1] * h * 1.24f
+                    scaleX = k[3]
+                    scaleY = k[3]
+                    translationX = k[0] * w
+                    translationY = k[1] * h
                     rotationZ = k[2]
                 }
         )
